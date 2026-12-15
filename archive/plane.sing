@@ -1,0 +1,42 @@
+// One mirror plane, v=(1,0,z). The omitted point at infinity is twofold.
+ring D=(0,s),(y,z,r,t),dp;
+minpoly=s^2-5;
+< "chart.inc";
+ring M=(0,s),(r,t,z),(dp(2),dp(1),C);
+minpoly=s^2-5;
+number phi=(1+s)/2;
+map section=D,0,z,r,t;
+matrix W=section(A);
+matrix V2[2][15];matrix V4[4][15];
+int i,j;
+for(i=1;i<=15;i++){
+    V2[1,i]=W[2,i];V2[2,i]=W[5,i];
+    V4[1,i]=W[1,i];V4[2,i]=W[3,i];V4[3,i]=W[4,i];V4[4,i]=W[6,i];
+    for(j=1;j<=4;j++){
+        if(V4[j,i]*V2[1,i]!=0 || V4[j,i]*V2[2,i]!=0){ERROR("overlapping blocks");}
+    }
+}
+poly special=z*(z^2-(2-phi)^2)*(z^2-phi^2);
+poly d=z^2+(2-phi)^2;
+poly e=(5*s-11)*t*z^2+(-2*s+4)*t+(2*s-25)*z^4+(s+50)*z^2+3*s;
+option(redSB);
+if(reduce(special^2,std(minor(V2,2)))!=0){ERROR("transverse rank");}
+if(reduce(special^5,std(minor(V4,3)))!=0){ERROR("plane lower rank");}
+if(reduce(special^6*(d*r+e),std(minor(V4,4)))!=0){ERROR("plane relation");}
+matrix Z;
+Z=V4;
+for(i=1;i<=4;i++){
+    for(j=1;j<=15;j++){
+        if(diff(diff(V4[i,j],r),r)!=0){ERROR("nonlinear r");}
+        Z[i,j]=d*subst(V4[i,j],r,0)-e*diff(V4[i,j],r);
+    }
+}
+module sy=syz(transpose(Z));
+if(size(sy)!=1){ERROR("kernel presentation");}
+matrix kerP=sy;
+if(size(ideal(transpose(Z)*kerP))!=0 || reduce(special*d,std(ideal(kerP)))!=0)
+{ERROR("plane kernel");}
+write(">kernel.inc","matrix kerP[4][1]="+string(kerP)+";");
+print("Mirror block ranks and kernel certified away from the symmetry axes.");
+print("PLANE PASSED");
+quit;

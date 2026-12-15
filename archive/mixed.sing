@@ -1,0 +1,47 @@
+// Normalize the coefficient of the quadratic height to one.
+// r=(alpha-phi^2)/lambda, t=(alpha-phi/2)/lambda.
+< "base.inc";
+ring S=(0,s),(x,y,z,u,v,w,i1,i2,i3,b1,b2,b3,r,t),dp;
+minpoly=s^2-5;
+number phi=(1+s)/2;
+poly d0=(t-r)/(phi^2-phi/2);
+poly a0=r+phi^2*d0;
+map m=R,x,y,z,u,v,w,a0,1,0,0,0,0,0,i1,i2,i3,b1,b2,b3,d0;
+matrix f=m(F);
+matrix f2=m(F2);
+poly omega=tr(adj3(f)*f2);
+omega=omega/leadcoef(omega);
+matrix co=coef(omega,u*v*w);
+matrix H[6][15];
+if(ncols(co)!=15){ERROR("missing quartic terms");}
+poly remn=omega;
+for(i=1;i<=15;i++){
+    for(j=1;j<=6;j++){
+        H[j,i]=diff(co[2,i],var(6+j));
+        remn=remn-co[1,i]*var(6+j)*H[j,i];
+        if(j<=3 && diff(H[j,i],t)!=0){ERROR("s depends on t");}
+        if(j>=4 && diff(H[j,i],r)!=0){ERROR("b depends on r");}
+    }
+}
+if(remn!=0){ERROR("not linear");}
+write(">mixed.terms","exponents and coefficient");
+while(omega!=0){
+    write(">>mixed.terms",string(leadexp(omega))+","+string(leadcoef(omega)));
+    omega=omega-lead(omega);
+}
+ring D=(0,s),(y,z,r,t),dp;
+minpoly=s^2-5;
+map chart=S,1,y,z,0,0,0,0,0,0,0,0,0,r,t;
+matrix A=chart(H);
+write(">chart.inc","matrix A[6][15]="+string(A)+";");
+< "axes.inc";
+poly mirrors=1;
+for(i=1;i<=15;i++){mirrors=mirrors*(ax[i,1]+ax[i,2]*y+ax[i,3]*z);}
+option(redSB);
+module M=std(module(A));
+for(i=1;i<=6;i++){
+   if(reduce(mirrors*gen(i),M)!=0){ERROR("mirror product");}
+}
+print("Verified all six mirror product identities for the 15 quartic constraints.");
+print("MIXED PASSED");
+quit;

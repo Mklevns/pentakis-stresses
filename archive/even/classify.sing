@@ -1,0 +1,97 @@
+// H has 21 columns, the four coefficients of each monomial in u.
+ring R=(0,s),(x,y,z),dp;
+minpoly=s^2-5;
+< "matrix.inc";
+ring S=(0,s),(y,z),(c,dp);
+minpoly=s^2-5;
+option(redSB);
+proc certifyChart(map chart)
+{
+    module T=std(module(chart(H)));
+    poly g=y*(y2-1)*(y4-3*y2+1)*(y4-7*y2+1);
+    poly h=subst(g,y,z);
+    for (int j=1; j<=4; j++)
+    {
+        if (reduce(g^3*gen(j),T)!=0 || reduce(h^3*gen(j),T)!=0)
+        { ERROR("failed module containment"); }
+    }
+    print("Chart certified. Quotient dimension "+string(vdim(T)));
+}
+map c1=R,1,y,z;
+map c2=R,y,1,z;
+map c3=R,y,z,1;
+certifyChart(c1);
+certifyChart(c2);
+certifyChart(c3);
+
+setring R;
+number phi=(1+s)/2;
+matrix roots[1][11]=0,1,-1,phi,-phi,phi-1,1-phi,phi+1,-1-phi,2-phi,phi-2;
+intvec sizes=0,0,0,0,0;
+proc recordRank(number x0,number y0,number z0)
+{
+    map ev=R,x0,y0,z0;
+    int r=rank(ev(H));
+    sizes[r+1]=sizes[r+1]+1;
+}
+int i,j;
+for(i=1;i<=11;i++)
+{
+    for(j=1;j<=11;j++)
+    { recordRank(1,number(roots[1,i]),number(roots[1,j])); }
+    recordRank(0,1,number(roots[1,i]));
+}
+recordRank(0,0,1);
+print("Rank counts from 0 to 4 among all 133 candidates: "+string(sizes));
+if (sizes[1]!=6 || sizes[2]!=0 || sizes[3]!=10 || sizes[4]!=15 || sizes[5]!=102)
+{ ERROR("unexpected candidates"); }
+
+// Test the full row spaces on the geometrically defined axes.
+< "axes.inc";
+proc checkAxis(number x0,number y0,number z0,int kind)
+{
+    map ev=R,x0,y0,z0;
+    matrix Z=ev(H);
+    int j;
+    if(kind==2)
+    {
+        if(rank(Z)!=3){ERROR("twofold rank");}
+        for(j=1;j<=21;j++)
+        {
+            if(124*Z[4,j]!=(761-349*s)*Z[1,j]-(77+75*s)*Z[2,j]+(11-69*s)*Z[3,j])
+            {ERROR("twofold relation");}
+        }
+    }
+    if(kind==3)
+    {
+        if(rank(Z)!=2){ERROR("threefold rank");}
+        for(j=1;j<=21;j++)
+        {
+            if(Z[3,j]!=(-25+11*s)*Z[1,j]+(-3+s)*Z[2,j] ||
+               Z[4,j]!=(-61+21*s)*Z[1,j]+(-12+2*s)*Z[2,j])
+            {ERROR("threefold relation");}
+        }
+    }
+    if(kind==5 && size(ideal(Z))!=0){ERROR("fivefold rank");}
+}
+for(i=1;i<=31;i++)
+{
+    checkAxis(number(ax[i,1]),number(ax[i,2]),number(ax[i,3]),int(number(ax[i,4])));
+}
+print("Verified the coefficient spaces at 15 twofold, 10 threefold and 6 fivefold axes.");
+ring P=(0,s),(a,L,b),dp;
+minpoly=s^2-5;
+number phi=(1+s)/2;
+poly f=1-phi*a+(4*phi-6)*a^2;
+// b inverts L in the twofold system. In the threefold system divide the second equation by L.
+ideal I2=f+(761-349*s)/124*L2,L-(77+75*s)/124*L2,a*L+(11-69*s)/124*L2,b*L-1;
+ideal I3=f+(-25+11*s)*a*L+(-61+21*s)*L2,1+(-3+s)*a+(-12+2*s)*L;
+ideal expected=4*a+(26+6*s)*L-3-s,320*L2+(20+4*s)*L+s-5;
+if (reduce(1,std(I2))!=0){ERROR("twofold survivor");}
+if (size(reduce(I3,std(expected)))!=0 || size(reduce(expected,std(I3)))!=0)
+{ERROR("incorrect exceptional pairs");}
+if (reduce(1,std(I3+ideal(f*L)))!=0){ERROR("zero L or exceptional root of f");}
+print("Threefold equations:");
+print(std(I3));
+print("CLASSIFICATION PASSED");
+quit;

@@ -1,0 +1,36 @@
+// Check both algebraic branches simultaneously by working in their quotient ring.
+ring R=(0,s),(x,y,z,u,v,w,a,L,t,d1,d2,d3,d4,d5),dp;
+minpoly=s^2-5;
+< "blocks.inc";
+< "axes.inc";
+matrix U[48][16];
+int i;
+for(i=1;i<=16;i++){
+    U[3*i-2,i]=1; U[3*i-1,i]=2; U[3*i,i]=3;
+}
+ideal I=4*a+(26+6*s)*L-3-s,320*L2+(20+4*s)*L+s-5;
+I=std(I);
+matrix R0=Y*U;
+proc fifthCheck(number x0,number y0,number z0)
+{
+    map ev=R,x0,y0,z0,1,2,3,a,L,t,d1,d2,d3,d4,d5;
+    matrix M=reduce(ev(Cp),I);
+    matrix N=reduce(ev(Cm),I);
+    matrix G=reduce(M*Sp*U*N*Sm*U,I);
+    matrix B=reduce(M*X,I);
+    matrix F=R0*B;
+    matrix F3=reduce(R0*G*B,I);
+    matrix F5=reduce(R0*G*G*B,I);
+    // Here the formal variable t is the SQUARE of the displacement parameter.
+    poly h=reduce(det(F+t*F3+t^2*F5),I);
+    matrix c=coeffs(h,t);
+    if(nrows(c)<3){ERROR("degree too small");}
+    if(c[1,1]!=0 || c[2,1]!=0 || reduce(1,std(I+ideal(c[3,1])))!=0)
+    {ERROR("fifth-order obstruction");}
+}
+for(i=16;i<=25;i++){
+    fifthCheck(number(ax[i,1]),number(ax[i,2]),number(ax[i,3]));
+}
+print("The determinant has order two in squared displacement on both branches of all ten threefold axes.");
+print("FIFTH ORDER PASSED");
+quit;

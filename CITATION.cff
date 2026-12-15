@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Stresses on the pentakis dodecahedron with independent cap heights"
+authors:
+  - alias: Mklevns
+date-released: 2026-12-15
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/Mklevns/pentakis-stresses"
+keywords: [rigidity, self-stress, cofactor matroid, multivariate splines, vertex star, pentakis dodecahedron, Gale duality]
+abstract: >-
+  Fixed and moving C¹₂ stresses on the pentakis dodecahedron with independent cap heights.
+  The fixed-stress dimension is classified exactly via a 20 x 3 matrix built from the Galois-conjugate icosahedron.
+  An explicit non-convex height assignment carries a stress at every projection centre but no fixed stress.
+  The full classification of the generic moving dimension is computer-assisted.

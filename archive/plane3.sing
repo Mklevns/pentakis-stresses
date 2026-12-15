@@ -1,0 +1,45 @@
+< "base.inc";
+ring S=(0,s),(u,v,w,z,r,t,i1,i3,b1,b3),dp;
+minpoly=s^2-5;
+number phi=(1+s)/2;
+poly d0=(t-r)/(phi^2-phi/2);
+poly a0=r+phi^2*d0;
+map plane=R,1,0,z,u,v,w,a0,1,0,0,0,0,0,i1,0,i3,b1,0,b3,d0;
+poly q=third(plane);
+matrix co=coeffs(q,r);
+if(nrows(co)!=3){ERROR("unexpected degree");}
+poly q0=co[1,1];poly q1=co[2,1];poly q2=co[3,1];
+
+ring B=(0,s),(u,v,w,z,t,l),dp;
+minpoly=s^2-5;
+< "kernel.inc";
+number phi=(1+s)/2;
+poly d=z^2+(2-phi)^2;
+poly e=(5*s-11)*t*z^2+(-2*s+4)*t+(2*s-25)*z^4+(s+50)*z^2+3*s;
+map ev=S,u,v,w,z,0,t,l*kerP[1,1],l*kerP[2,1],l*kerP[3,1],l*kerP[4,1];
+poly f=ev(q0)*d^2-ev(q1)*d*e+ev(q2)*e^2;
+ideal I=eqs(f);
+matrix rows[2][9];
+if(size(I)!=9){ERROR("quintic coefficients");}
+for(i=1;i<=9;i++){
+    rows[1,i]=subst(I[i],l,0);
+    rows[2,i]=subst(I[i],l,1)-rows[1,i];
+    if(I[i]!=rows[1,i]+l^2*rows[2,i]){ERROR("quadratic dependence");}
+}
+ring P=(0,s),(t,z),lp;
+minpoly=s^2-5;
+number phi=(1+s)/2;
+poly d=z^2+(2-phi)^2;
+poly special=z*(z^2-(2-phi)^2)*(z^2-phi^2);
+matrix A=imap(B,rows);
+ideal minors=minor(A,2);
+poly factor=(z^2-phi^2)^2*d^3;
+for(i=1;i<=size(minors);i++){
+    if(minors[i]-(minors[i]/factor)*factor!=0){ERROR("minor content");}
+    minors[i]=minors[i]/factor;
+}
+option(redSB);
+if(reduce((special*d)^3,std(minors))!=0){ERROR("residual plane survivor");}
+print("Third order excludes every point of the mirror plane off the axes.");
+print("PLANE THIRD PASSED");
+quit;

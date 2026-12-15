@@ -1,0 +1,102 @@
+// Coordinates (x,y,z) are the axis. (u,v,w) is the displacement.
+// a stands for alpha and L for lambda. s is the positive square root of 5.
+ring R=(0,s),(x,y,z,u,v,w,a,L,d1,d2,d3,d4,d5),dp;
+minpoly=s^2-5;
+number phi=(1+s)/2;
+< "blocks.inc";
+< "axes.inc";
+matrix U[48][16];
+int i,j,k;
+for(i=1;i<=16;i++){
+    U[3*i-2,i]=u; U[3*i-1,i]=v; U[3*i,i]=w;
+}
+matrix G=Y*U;
+// All six independent even heights, before restriction to an axis.
+matrix J[3][3]=d1,d3,d4,d3,d2,d5,d4,d5,-d1-d2;
+matrix J2=J*J;
+poly avg=(J2[1,1]+J2[2,2]+J2[3,3])/3;
+matrix W[2][5]=d1,d2,d3,d4,d5,J2[1,1]-avg,J2[2,2]-avg,J2[1,2],J2[1,3],J2[2,3];
+ideal wedgeIdeal=minor(W,2);
+poly det1=det(G*Ce*X);
+matrix equations=coef(det1,uvw);
+ideal detIdeal;
+for(i=1;i<=ncols(equations);i++){detIdeal[i]=equations[2,i];}
+if(size(reduce(wedgeIdeal,std(detIdeal)))!=0 || size(reduce(detIdeal,std(wedgeIdeal)))!=0)
+{ERROR("even first-order condition");}
+print("First-order determinant ideal equals the ideal of D wedge (D^2)_0.");
+matrix C=Cp*X;
+matrix F=G*C;
+matrix adj[3][3];
+for (i=1;i<=3;i++){
+    for(j=1;j<=3;j++){
+        adj[i,j]=F[j%3+1,i%3+1]*F[(j+1)%3+1,(i+1)%3+1]-F[j%3+1,(i+1)%3+1]*F[(j+1)%3+1,i%3+1];
+    }
+}
+matrix n[3][1]=-phi*x+(phi-1)*y+z,(phi-1)*x+y-phi*z,2*x;
+matrix ell[1][3];
+ideal cub;
+matrix m;
+for(i=1;i<=3;i++){
+    ell[1,i]=adj[3,i]/(2*x*L2);
+    m=coef(ell[1,i],uvw);
+    for(j=1;j<=ncols(m);j++){cub[size(cub)+1]=m[2,j];}
+}
+// The polynomial identity also holds on x=0. No denominator is used there.
+if(det(F)!=0 || size(ideal(adj-L2*n*ell))!=0 || size(ideal(F*n))!=0 || size(ideal(ell*F))!=0)
+{ERROR("null lines");}
+if(size(reduce(ideal(x3,y3,z3),std(cub)))!=0){ERROR("rank below two");}
+print("Verified the adjugate factorization and generic rank two for every nonzero axis and L.");
+matrix fixedStress=C*n;
+proc fixedCheck(number x0,number y0,number z0)
+{
+    map ev=R,x0,y0,z0,u,v,w,a,L,d1,d2,d3,d4,d5;
+    if(size(ideal(ev(fixedStress)))!=0){ERROR("fivefold fixed stress");}
+}
+for(i=26;i<=31;i++){fixedCheck(number(ax[i,1]),number(ax[i,2]),number(ax[i,3]));}
+if(size(ideal(subst(C,L,0)))!=0){ERROR("uniform case");}
+print("Verified fixed stresses on the fivefold axes and at uniform heights.");
+
+matrix Kp=Cp*Sp*U;
+matrix Km=Cm*Sm*U;
+matrix F3=G*Kp*Km*C;
+matrix M=adj*F3;
+poly om=M[1,1]+M[2,2]+M[3,3];
+matrix co=coef(om,aL);
+number norm=leadcoef(co[2,6]);
+poly A=co[2,6]/norm;
+poly B=co[2,5]/norm;
+poly CC=co[2,2]/norm;
+poly D=co[2,3]/norm;
+poly f=1-phi*a+(4*phi-6)*a^2;
+if(f!=(1-a/(phi^2))*(1-2*a/phi)){ERROR("quadratic factor");}
+poly form=A*f+B*L+CC*a*L+D*L^2;
+matrix obs=ell*F3*n;
+if(om!=norm*L^3*form || obs[1,1]!=norm*L*form){ERROR("obstruction expansion");}
+print("Scalar normalization = "+string(norm)+". Terms in the expanded obstruction = "+string(size(om))+".");
+matrix terms=coef(A+B*L+CC*L2+D*L3,uvw);
+matrix H[4][21];
+if(ncols(terms)!=21){ERROR("wrong quintic size");}
+poly back=0;
+for (i=1;i<=21;i++){
+    co=coeffs(terms[2,i],L);
+    for (j=1;j<=4;j++){
+        if(j<=nrows(co)){H[j,i]=co[j,1];}
+        back=back+terms[1,i]*H[j,i]*L^(j-1);
+    }
+}
+if(back!=A+B*L+CC*L2+D*L3){ERROR("coefficient extraction");}
+write(">matrix.inc","matrix H[4][21]="+string(H)+";");
+write(">terms.txt","block,x,y,z,u,v,w,a,L,d1,d2,d3,d4,d5,c");
+proc exportTerms(poly p,string tag)
+{
+    while(p!=0){
+        write(">>terms.txt",tag+","+string(leadexp(p))+","+string(leadcoef(p)));
+        p=p-lead(p);
+    }
+}
+exportTerms(A,"A");
+exportTerms(B,"B");
+exportTerms(CC,"C");
+exportTerms(D,"D");
+print("EXTRACTION PASSED");
+quit;

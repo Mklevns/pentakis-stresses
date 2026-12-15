@@ -1,0 +1,36 @@
+Exact stress identities hold over Z[phi]. W(c)r is constant and nonzero.
+Ranks modulo 101 with phi=23: fixed 90, projected at (1,2,3) 89.
+COUNTEREXAMPLE PASSED
+Graph rebuilt. Even rank 42, odd rank 45, 31 distinct axes.
+First-order determinant ideal equals the ideal of D wedge (D^2)_0.
+Verified the adjugate factorization and generic rank two for every nonzero axis and L.
+Verified fixed stresses on the fivefold axes and at uniform heights.
+Scalar normalization = (-4440/11*s+9960/11). Terms in the expanded obstruction = 1188.
+EXTRACTION PASSED
+Chart certified. Quotient dimension 69
+Chart certified. Quotient dimension 69
+Chart certified. Quotient dimension 69
+Rank counts from 0 to 4 among all 133 candidates: 6,0,10,15,102
+Verified the coefficient spaces at 15 twofold, 10 threefold and 6 fivefold axes.
+Threefold equations:
+4*a+(6s+26)*L+(-s-3),
+320*L2+(4s+20)*L+(s-5)
+CLASSIFICATION PASSED
+The determinant has order two in squared displacement on both branches of all ten threefold axes.
+FIFTH ORDER PASSED
+Verified all 918 terms of the four coefficient blocks.
+Verified all symmetry reductions and the orbit of 20 exceptional triples.
+Rank at least two for nonzero leading odd obstruction families.
+Odd classification verified at all means, including phi/2 and phi^2.
+ODD PASSED
+Verified all six mirror product identities for the 15 quartic constraints.
+MIXED PASSED
+Mirror block ranks and kernel certified away from the symmetry axes.
+PLANE PASSED
+Third order excludes every point of the mirror plane off the axes.
+PLANE THIRD PASSED
+Twofold axis excluded by fourth order.
+Fivefold survivors are exactly the axial fixed stresses.
+Threefold nonzero odd part leaves two pairs of opposite parameter choices.
+AXES PASSED
+All checks passed, including the 906 mixed coefficients.

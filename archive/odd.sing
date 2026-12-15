@@ -1,0 +1,52 @@
+< "base.inc";
+ring S=(0,s),(u,v,w,i1,i2,i3,b1,b2,b3,a),dp;
+minpoly=s^2-5;
+number phi=(1+s)/2;
+map con=R,0,0,0,u,v,w,a,0,0,0,0,0,0,i1,i2,i3,b1,b2,b3,1;
+matrix f=con(F2);
+matrix f0=subst(f,a,0);
+matrix g=subst(f,a,1)-f0;
+matrix fs=subst(g,b1,0);fs=subst(fs,b2,0);fs=subst(fs,b3,0);
+matrix fb=g-fs;
+matrix check=f-fs*(a-phi^2)-fb*(a-phi/2);
+if(size(ideal(check))!=0 || det(fb)!=0){ERROR("mean decomposition");}
+matrix f3=con(G)*(con(E)*con(B2m)+con(N)*con(B2p));
+matrix gs=subst(f3,b1,0);gs=subst(gs,b2,0);gs=subst(gs,b3,0);gs=subst(gs,a,phi^2);
+matrix gb=subst(f3,i1,0);gb=subst(gb,i2,0);gb=subst(gb,i3,0);gb=subst(gb,a,phi/2);
+proc rank2(matrix Fm,ideal V){
+   ideal D;matrix ad=adj3(Fm);
+   int i,j;
+   for(i=1;i<=3;i++){for(j=1;j<=3;j++){D=D+eqs(ad[i,j]);}}
+   D=std(D);
+   for(i=1;i<=size(V);i++){
+       if(reduce(V[i]^5,D)!=0){ERROR("rank below two");}
+   }
+}
+rank2(g,ideal(i1,i2,i3,b1,b2,b3));rank2(gs,ideal(i1,i2,i3));rank2(gb,ideal(b1,b2,b3));
+print("Rank at least two for nonzero leading odd obstruction families.");
+ideal D=i1*i2*i3,i1*(i1^2-(2-phi)*i2^2-phi^2*i3^2);
+ideal W=i2*i3*b1,i2^2*b3+(2-phi)*i2*i3*b2;
+map cycle=S,u,v,w,i2,i3,i1,b2,b3,b1,a;
+ideal D1=cycle(D);ideal W1=cycle(W);
+D=D+D1+cycle(D1);W=W+W1+cycle(W1);
+proc contains(ideal I,ideal targets,int k){
+    ideal A=std(I);
+    for(int i=1;i<=size(targets);i++){
+        if(reduce(targets[i]^k,A)!=0){ERROR("missing odd equation");}
+    }
+}
+contains(eqs(det(g)),D+W,2);
+contains(eqs(det(fs))+eqs(tr(adj3(fs)*subst(f3,a,phi/2))),D+W,2);
+contains(eqs(tr(adj3(fb)*subst(f3,a,phi^2))),b1*D+b2*D+b3*D+W,2);
+contains(eqs(det(gs)),D,3);
+print("Odd classification verified at all means, including phi/2 and phi^2.");
+matrix basis[3][3]=-phi,phi-1,1,phi-1,1,-phi,2,0,0;
+matrix nv[3][1]=b1,b2,b3;
+matrix v5[3][1]=0,1,1-phi;
+matrix mb=con(Bm);
+matrix ms=subst(mb,i1,0);ms=subst(ms,i2,0);ms=subst(ms,i3,0);
+if(size(ideal(ms*basis*nv))!=0){ERROR("fixed b stress");}
+ideal fixedI=std(ideal(i1,i3-phi*i2,b1,b3+(phi-1)*b2));
+if(size(reduce(ideal(mb*basis*v5),fixedI))!=0){ERROR("axial fixed stress");}
+print("ODD PASSED");
+quit;
