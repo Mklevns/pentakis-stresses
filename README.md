@@ -42,6 +42,10 @@ Dimension 2 never occurs.
 
 The surface in Theorem 2 is not convex, and no exceptional assignment can be. So **for convex realisations, dim H₃^gen = dim H₄.**
 
+**Summary.** In the cap-height family of the pentakis graph, dim H₃^gen = dim H₄ for every convex realisation. Among positive heights it fails exactly on one orbit of 20 non-convex, star-shaped assignments (computer-assisted). For these, W(c) = W₀ + Σ c_j W_j is a nonzero stress at every centre, with a constant row-sum vector m = W(c) r ≠ 0. That vector is supported on 12 dodecahedral vertices. The three marked caps lie in 15 faces, and m is nonzero at the duals of 12 of them. The 3 exceptions are the faces whose two unmarked vertices are adjacent one to each of the other two marked caps. Since dim H₄ is projectively invariant, no projective image has a fixed stress.
+
+Here the cap-height family means the dodecahedron fixed, with caps on the face-centre rays at heights h_i > 0; other realisations of the graph are not covered. Every reference stress has zero row sums at the caps, so the vanishing of m there is automatic. Its support on the dodecahedral vertices is particular to the counterexample.
+
 **Mechanism.** The conjugate icosahedron is the Gale dual of the original: Σ_i p_i q_iᵀ = 0, and an antipodally odd x has Σ x_i p_i = 0 exactly when x_i = q_i·b. In the reference stresses, the spoke from cap i to face (i, j, k) carries x_j − x_k, with x = q·b. So the fixed-stress condition at that face says that the points (x_i, r_i), (x_j, r_j), (x_k, r_k) are collinear. The Galois family puts all twelve points on one line. An axis family gives every face two points at the same level. The same identities explain the three stresses of the icosahedral vertex star; see §2a of the icosahedral note.
 
 ## 3. Verification status
@@ -53,6 +57,8 @@ The surface in Theorem 2 is not convex, and no exceptional assignment can be. So
 | Theorem 1 | Follows from the two rows above | |
 | Theorem 2, lower bound: a stress W(c) ≠ 0 for every c | **Exact certificate** over ℤ[φ]: W(c) = W₀ + Σ c_j W_j with W(c)(P − r cᵀ) = 0 and W(c) r ≠ 0 | `archive/counterexample.py` (standard library only) |
 | Theorem 2, upper bounds dim H₄ = 0 and dim H₃^gen ≤ 1 | Exact ranks modulo 101, which lift to characteristic 0 | `archive/counterexample.py` |
+| Row-sum vector m = W₀ r: zero on the caps, nonzero at the duals of exactly 12 of the 15 faces containing a marked cap | **Exact** | `checks/row_sums.py` |
+| Projective invariance of dim H₄ | Paper argument: H₄ is the stress space of the homogeneous coordinates (x_i, 1), which an admissible projective map changes only by a linear map and positive vertex rescaling | |
 | Origin is a valid centre for every positive height assignment | **Exact** | `checks/starshaped.py` |
 | Theorem 3, heights equal on opposite caps | **Computer-assisted** (perturbation to fifth order; Gröbner bases); the verifier passes | `archive/even/` |
 | Theorem 3, all heights | **Computer-assisted** (odd and mixed sectors, mirror planes, axes); the verifier passes. Not independently rederived. The series recursion and the symmetry reduction are argued in prose and need review | `archive/`, `archive/PROOF.md` |
@@ -67,6 +73,7 @@ cd checks
 python3 reduction.py            # exact, about 1 s
 python3 rank_classification.py  # exact, about 5 s (calls Singular)
 python3 starshaped.py           # exact, instant
+python3 row_sums.py             # exact, instant (reads archive/stress.csv)
 python3 numeric_crosscheck.py   # floating point, about 3 s
 cd ../archive
 python3 counterexample.py       # exact certificate, standard library only
