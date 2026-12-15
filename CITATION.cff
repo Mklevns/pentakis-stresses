@@ -14,6 +14,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25247518
     description: Version 0.1.0
+  - type: doi
+    value: 10.5281/zenodo.25248057
+    description: Version 0.1.1
 repository-code: "https://github.com/Mklevns/pentakis-stresses"
 keywords: [rigidity, self-stress, cofactor matroid, multivariate splines, vertex star, pentakis dodecahedron, Gale duality]
 abstract: >-

@@ -112,7 +112,7 @@ Claims are labelled by how they are verified. The computer-assisted parts still 
 
 ## 7. Licence and citation
 
-Code (Python, Singular): Apache-2.0 (`LICENSE`). Text (`*.md`): CC-BY-4.0 (`LICENSE-docs`). Cite as: Mklevns, *Stresses on the pentakis dodecahedron with independent cap heights*, Zenodo, [doi:10.5281/zenodo.25247517](https://doi.org/10.5281/zenodo.25247517) (concept DOI, all versions; v0.1.0 is [doi:10.5281/zenodo.25247518](https://doi.org/10.5281/zenodo.25247518)). See `CITATION.cff` for details.
+Code (Python, Singular): Apache-2.0 (`LICENSE`). Text (`*.md`): CC-BY-4.0 (`LICENSE-docs`). Cite as: Mklevns, *Stresses on the pentakis dodecahedron with independent cap heights*, Zenodo, [doi:10.5281/zenodo.25247517](https://doi.org/10.5281/zenodo.25247517) (concept DOI, all versions; v0.1.1 is [doi:10.5281/zenodo.25248057](https://doi.org/10.5281/zenodo.25248057), v0.1.0 is [doi:10.5281/zenodo.25247518](https://doi.org/10.5281/zenodo.25247518)). See `CITATION.cff` for details.
 
 ## References
 
