@@ -96,7 +96,7 @@ def step2_minors():
 
 
 def to_K(e):
-    return K.from_sympy(sp.radsimp(sp.nsimplify(sp.simplify(e), [SQ5])))
+    return K.from_sympy(sp.radsimp(sp.simplify(e)))
 
 
 def normalise(v):

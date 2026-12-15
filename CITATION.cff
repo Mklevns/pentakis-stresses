@@ -4,7 +4,7 @@ title: "Stresses on the pentakis dodecahedron with independent cap heights"
 authors:
   - alias: Mklevns
 date-released: 2026-12-15
-version: 0.1.0
+version: 0.1.1
 license: Apache-2.0
 doi: 10.5281/zenodo.25247517
 identifiers:

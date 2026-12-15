@@ -58,7 +58,7 @@ Here the cap-height family means the dodecahedron fixed, with caps on the face-c
 | Classification of rank M(r): 0, 2 or 3, never 1 | **Exact proof** over ℚ(√5): rank A(c) drops only at the six conjugate fivefold axes, where the kernel is the four-level space | `checks/rank_classification.py` (Singular + SymPy) |
 | Theorem 1 | Follows from the two rows above | |
 | Theorem 2, lower bound: a stress W(c) ≠ 0 for every c | **Exact certificate** over ℤ[φ]: W(c) = W₀ + Σ c_j W_j with W(c)(P − r cᵀ) = 0 and W(c) r ≠ 0 | `archive/counterexample.py` (standard library only) |
-| Theorem 2, upper bounds dim H₄ = 0 and dim H₃^gen ≤ 1 | Exact ranks modulo 101, which lift to characteristic 0 | `archive/counterexample.py` |
+| Theorem 2, upper bounds dim H₄ = 0 and dim H₃^gen ≤ 1 | Exact ranks modulo 101, which lift to characteristic 0; also **exact** ranks over ℚ(√5) (90, and 89 at c = (1, 2, 3)) with independent code | `archive/counterexample.py`, `checks/counterexample_ranks.py` |
 | Row-sum vector m = W₀ r: zero on the caps, nonzero at the duals of exactly 12 of the 15 faces containing a marked cap | **Exact** | `checks/row_sums.py` |
 | Projective invariance of dim H₄ | Paper argument: H₄ is the stress space of the homogeneous coordinates (x_i, 1), which an admissible projective map changes only by a linear map and positive vertex rescaling | |
 | Origin is a valid centre for every positive height assignment | **Exact** | `checks/starshaped.py` |
@@ -76,6 +76,7 @@ python3 reduction.py            # exact, about 1 s
 python3 rank_classification.py  # exact, about 5 s (calls Singular)
 python3 starshaped.py           # exact, instant
 python3 row_sums.py             # exact, instant (reads archive/stress.csv)
+python3 counterexample_ranks.py # exact, about 1 s
 python3 numeric_crosscheck.py   # floating point, about 3 s
 cd ../archive
 python3 counterexample.py       # exact certificate, standard library only
